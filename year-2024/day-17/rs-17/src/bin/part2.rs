@@ -16,7 +16,8 @@ fn main() {
         }
     }
     println!("Program i {built_answer}");
-    println!("Program length: {:?}", program.len());}
+    println!("Program length: {:?}", program.len());
+}
 
 #[derive(Debug, Clone)]
 struct Computer {
@@ -191,7 +192,9 @@ fn combo_operand(computer: &Computer, value: u8) -> usize {
 #[cfg(test)]
 mod test {
     use itertools::Itertools;
-    use rayon::iter::{IndexedParallelIterator as _, IntoParallelIterator as _, ParallelIterator as _};
+    use rayon::iter::{
+        IndexedParallelIterator as _, IntoParallelIterator as _, ParallelIterator as _,
+    };
 
     use super::*;
 
@@ -239,6 +242,7 @@ mod test {
     }
 
     #[test]
+    #[ignore = "takes too long"]
     fn in_range() {
         let input = rs_2024_17::static_read("input1.txt");
         let (computer, program) = parse(&input);
@@ -307,9 +311,6 @@ fn foo(computer: &Computer, program: &Vec<u8>, value: usize) -> u32 {
         let Some(output) = computer.run_program(&program) else {
             panic!();
         };
-        if i % 1000 == 0 {
-            println!("P: {:?} O: {:?}", program, output);
-        }
         if program.len() < output.len() {
             continue;
         }

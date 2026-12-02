@@ -1,10 +1,8 @@
-use std::{collections::HashSet, iter};
+use std::collections::HashSet;
 
-use aoc_utils::*;
 
 use itertools::Itertools;
 use pathfinding::prelude::dijkstra;
-use rs_2024_16::*;
 
 fn main() {
     let input = rs_2024_16::static_read("input1.txt");
@@ -191,7 +189,7 @@ impl Facing {
 }
 
 fn parse(input: &str) -> ((usize, usize), (usize, usize), Vec<Vec<char>>) {
-    let mut map: Vec<Vec<_>> = input.lines().map(|c| c.chars().collect()).collect();
+    let map: Vec<Vec<_>> = input.lines().map(|c| c.chars().collect()).collect();
 
     let start = map
         .iter()

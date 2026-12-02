@@ -54,7 +54,6 @@ fn main() {
         })
         .sum();
     println!("{}", answer);
-
 }
 
 #[cfg(test)]

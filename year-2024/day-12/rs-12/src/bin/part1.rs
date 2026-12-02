@@ -124,16 +124,16 @@ fn edges(map: &Vec<Vec<char>>, location: (usize, usize)) -> usize {
         .filter(|(x, y)| map[*y][*x] != map[start_y][start_x])
         .count();
     if start_x == 0 {
-        count +=1;
+        count += 1;
     }
     if start_x == map[0].len() - 1 {
-        count +=1;
+        count += 1;
     }
     if start_y == 0 {
-        count +=1;
+        count += 1;
     }
     if start_y == map.len() - 1 {
-        count +=1;
+        count += 1;
     }
     count
 }

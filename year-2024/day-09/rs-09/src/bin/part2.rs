@@ -13,7 +13,7 @@ fn main() {
                 Some(Block::File(file)) => break file,
                 Some(block @ Block::Free(_)) => {
                     result.push_front(block);
-                },
+                }
                 None => break 'done,
             }
         };
@@ -24,7 +24,7 @@ fn main() {
                     blocks.push_back(Block::Free(size));
                     continue 'done;
                 }
-                block @ &mut Block::Free( size) if size > file.size => {
+                block @ &mut Block::Free(size) if size > file.size => {
                     *block = Block::Free(size - file.size);
                     blocks.push_back(Block::Free(file.size));
                     blocks.insert(idx, Block::File(file));
@@ -69,7 +69,7 @@ mod test {
                     Some(Block::File(file)) => break file,
                     Some(block @ Block::Free(_)) => {
                         result.push_front(block);
-                    },
+                    }
                     None => break 'done,
                 }
             };
@@ -80,7 +80,7 @@ mod test {
                         blocks.push_back(Block::Free(size));
                         continue 'done;
                     }
-                    block @ &mut Block::Free( size) if size > file.size => {
+                    block @ &mut Block::Free(size) if size > file.size => {
                         *block = Block::Free(size - file.size);
                         blocks.push_back(Block::Free(file.size));
                         blocks.insert(idx, Block::File(file));
@@ -97,12 +97,12 @@ mod test {
                     for _ in 0..file.size {
                         print!("{}", file.id);
                     }
-                },
+                }
                 Block::Free(n) => {
                     for _ in 0..*n {
                         print!(".");
                     }
-                },
+                }
             }
         }
         println!();

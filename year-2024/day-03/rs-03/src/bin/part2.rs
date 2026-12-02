@@ -5,7 +5,7 @@ use regex::Regex;
 use rs_2024_03::*;
 
 fn main() {
-    let input = rs_2024_03::static_read("input1.txt");
+    let input = rs_2024_03::static_read("input2.txt");
     let re =
         Regex::new(r"(?P<no>don't\(\))|(?P<yes>do\(\))|(mul\((?P<a>\d+),(?P<b>\d+)\))").unwrap();
     let mut enabled = true;

@@ -86,4 +86,3 @@ mod test {
         assert!(locations == 41);
     }
 }
-

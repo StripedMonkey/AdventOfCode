@@ -27,20 +27,28 @@ pub fn static_read(file_path: &str) -> &'static str {
     let mut cwd = PathBuf::from_str(env!("CARGO_MANIFEST_DIR")).expect("Infallible action failed!");
     cwd.pop();
     let file_path = cwd.join(file_path);
-    println!("{:?}",file_path);
+    println!("{:?}", file_path);
     let file = std::fs::read_to_string(file_path).expect("Failed to open file!");
     Box::leak(file.into_boxed_str())
 }
 
-
-pub fn parse(input: &str) -> (Vec<usize>,Vec<usize>) {
-    let data = input.lines().map(|line| {
-        let line: Vec<usize> = line.split_whitespace().map(|num| num.parse().unwrap()).collect();
-        (line[0],line[1])
-    }).fold((Vec::new(),Vec::new()),|(mut left_list,mut right_list),b| {
-        left_list.push(b.0);
-        right_list.push(b.1);
-        (left_list,right_list)
-    });
+pub fn parse(input: &str) -> (Vec<usize>, Vec<usize>) {
+    let data = input
+        .lines()
+        .map(|line| {
+            let line: Vec<usize> = line
+                .split_whitespace()
+                .map(|num| num.parse().unwrap())
+                .collect();
+            (line[0], line[1])
+        })
+        .fold(
+            (Vec::new(), Vec::new()),
+            |(mut left_list, mut right_list), b| {
+                left_list.push(b.0);
+                right_list.push(b.1);
+                (left_list, right_list)
+            },
+        );
     data
 }

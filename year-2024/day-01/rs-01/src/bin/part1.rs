@@ -1,7 +1,7 @@
 use core::num;
 
-use rs_2024_01::*;
 use aoc_utils::*;
+use rs_2024_01::*;
 
 fn main() {
     let input = rs_2024_01::static_read("input1.txt");

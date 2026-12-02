@@ -13,4 +13,3 @@ pub fn static_read(file_path: &str) -> &'static str {
     let file = std::fs::read_to_string(file_path).expect("Failed to open file!");
     Box::leak(file.into_boxed_str())
 }
-

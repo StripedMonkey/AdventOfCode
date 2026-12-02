@@ -1,9 +1,7 @@
-use std::{collections::HashSet, iter};
-
 use aoc_utils::*;
 
 use itertools::Itertools;
-use pathfinding::prelude::{astar, dijkstra};
+use pathfinding::prelude::astar;
 use rs_2024_18::*;
 
 fn main() {
@@ -14,7 +12,7 @@ fn main() {
     (&mut all_obst).take(1024).for_each(|x| {
         obstacles.push(x);
     });
-    let mut last = (0,0);
+    let mut last = (0, 0);
     loop {
         if let Some(obst) = all_obst.next() {
             obstacles.push(obst);
@@ -32,7 +30,6 @@ fn main() {
         ) else {
             break;
         };
-        println!("{:?}", obstacles.len());
     }
     let ans = last;
     println!("{:?}", ans);
@@ -55,7 +52,7 @@ mod test {
         (&mut all_obst).take(12).for_each(|x| {
             obstacles.push(x);
         });
-        let mut last = (0,0);
+        let mut last = (0, 0);
         loop {
             if let Some(obst) = all_obst.next() {
                 obstacles.push(obst);
@@ -73,7 +70,6 @@ mod test {
             ) else {
                 break;
             };
-            println!("{:?}", obstacles.len());
         }
         let ans = last;
         println!("{:?}", ans);

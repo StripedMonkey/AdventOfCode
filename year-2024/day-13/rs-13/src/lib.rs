@@ -1,15 +1,13 @@
 use std::{path::PathBuf, str::FromStr};
 
-use itertools::Itertools as _;
 use nom::{
     bytes::complete::tag,
     character::complete::{digit1, multispace1},
     combinator::map_res,
     multi::separated_list1,
-    sequence::{self, preceded},
+    sequence::preceded,
     IResult,
 };
-use num::ToPrimitive as _;
 // Read a file path relative to the parent of the current day's project directory.
 // Each day contains the inputs and examples for that day in the the parent, so I can
 // (in theory/later) share the inputs between multiple languages. Pretend like I'll actually do that.
@@ -40,13 +38,13 @@ pub fn intersection(
     let (bx, by) = (bx as i128, by as i128);
     let (tx, ty) = target;
     let (tx, ty) = (tx as i128, ty as i128);
-    let B = (ty * ax - ay * tx) / (by * ax - ay * bx);
-    let A = (tx - bx * B) / ax;
-    if B < 0 || A < 0 {
+    let a = (ty * ax - ay * tx) / (by * ax - ay * bx);
+    let b = (tx - bx * a) / ax;
+    if a < 0 || b < 0 {
         return None;
     }
-    if A * ax + B * bx == tx && A * ay + B * by == ty {
-        return Some((A as usize, B as usize));
+    if b * ax + a * bx == tx && b * ay + a * by == ty {
+        return Some((b as usize, a as usize));
     }
     None
 }

@@ -40,7 +40,7 @@ fn main() {
             });
             fill_space = false;
         }
-        
+
         let Some(file) = files.pop_front() else {
             break;
         };
@@ -170,18 +170,22 @@ struct File {
 }
 
 fn parse(input: &str) -> (VecDeque<File>, VecDeque<usize>) {
-    input.chars().filter(|c|char::is_numeric(*c)).enumerate().fold(
-        (VecDeque::new(), VecDeque::new()),
-        |(mut files, mut free): (VecDeque<File>, VecDeque<usize>), (idx, size)| {
-            if idx % 2 == 0 {
-                files.push_back(File {
-                    id: files.len(),
-                    size: size.to_string().parse().unwrap(),
-                });
-            } else {
-                free.push_back(size.to_string().parse().unwrap());
-            }
-            (files, free)
-        },
-    )
+    input
+        .chars()
+        .filter(|c| char::is_numeric(*c))
+        .enumerate()
+        .fold(
+            (VecDeque::new(), VecDeque::new()),
+            |(mut files, mut free): (VecDeque<File>, VecDeque<usize>), (idx, size)| {
+                if idx % 2 == 0 {
+                    files.push_back(File {
+                        id: files.len(),
+                        size: size.to_string().parse().unwrap(),
+                    });
+                } else {
+                    free.push_back(size.to_string().parse().unwrap());
+                }
+                (files, free)
+            },
+        )
 }

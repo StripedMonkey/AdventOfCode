@@ -3,7 +3,6 @@ use std::collections::HashMap;
 use itertools::Itertools;
 use rs_2024_06::*;
 
-
 fn main() {
     let input = rs_2024_06::static_read("input2.txt");
     let map = parse(input);
@@ -122,7 +121,6 @@ fn contains_loop(mut map: Vec<Vec<char>>, mut current_position: (usize, usize)) 
     }
 }
 
-
 #[cfg(test)]
 mod test {
     use super::*;
@@ -177,4 +175,3 @@ mod test {
         assert!(loops == 6);
     }
 }
-

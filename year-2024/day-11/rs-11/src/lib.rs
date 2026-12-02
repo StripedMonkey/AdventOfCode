@@ -54,11 +54,11 @@ pub fn step(values: HashMap<usize, usize>) -> HashMap<usize, usize> {
 }
 
 pub fn parse(input: &str) -> HashMap<usize, usize> {
-    input
-        .split_whitespace()
-        .map(|x| x.parse().unwrap())
-        .fold(HashMap::new(), |mut acc, x: usize | {
+    input.split_whitespace().map(|x| x.parse().unwrap()).fold(
+        HashMap::new(),
+        |mut acc, x: usize| {
             acc.insert(x, acc.get(&x).unwrap_or(&0) + 1);
             acc
-        })
+        },
+    )
 }

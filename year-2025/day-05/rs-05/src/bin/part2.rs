@@ -1,6 +1,5 @@
 use std::ops::RangeInclusive;
 
-
 fn main() {
     let input = rs_2025_05::static_read("input1.txt");
     let mut lines = input.lines();
