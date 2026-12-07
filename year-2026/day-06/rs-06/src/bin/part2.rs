@@ -28,15 +28,11 @@ impl Point {
         self.0.abs_diff(other.0) + self.1.abs_diff(other.1)
     }
 
-    /// The lattice points one unit step away that remain in the first
-    /// quadrant (non-negative coordinates).
     fn steps(self) -> impl Iterator<Item = Self> {
         let Self(x, y) = self;
         [(0, 1), (1, 0), (0, -1), (-1, 0)]
             .into_iter()
             .filter_map(move |(dx, dy)| {
-                // a negative coordinate simply isn't a usize:
-                // bounds check and cast in one step
                 let x = usize::try_from(x as isize + dx).ok()?;
                 let y = usize::try_from(y as isize + dy).ok()?;
                 Some(Self(x, y))
@@ -61,8 +57,6 @@ fn parse(input: &str) -> Option<Graph> {
     Some(graph)
 }
 
-/// A vertex whose position is known, with its graph distances to every
-/// vertex computed once.
 struct Anchor {
     vertex: usize,
     point: Point,
@@ -182,8 +176,6 @@ fn place_vertices(graph: &Graph, anchors: &Anchors) -> HashMap<usize, Point> {
 fn find_position(graph: &Graph, anchors: &Anchors, target: usize) -> Point {
     let positions = place_vertices(graph, anchors);
 
-    // Anchor distances alone leave several candidates (here: 15 points on a
-    // diagonal). Keep only those one unit step from EVERY placed neighbor.
     let (xs, ys) = anchors.scan_bounds();
     let consistent: Vec<Point> = xs
         .flat_map(|x| ys.clone().map(move |y| Point(x, y)))

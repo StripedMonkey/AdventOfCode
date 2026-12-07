@@ -64,8 +64,6 @@ fn sequence_matches(barcode: &[Option<Color>], sequence: &mut [Option<Color>]) -
         return false;
     }
     for (i, color) in barcode.iter().enumerate() {
-        // R???GB
-        // R
         if let Some(seq_color) = sequence.get_mut(i % sequence.len()) {
             match (color, seq_color) {
                 (Some(c), seq_color @ None) => *seq_color = Some(*c),
