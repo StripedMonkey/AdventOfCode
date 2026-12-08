@@ -23,15 +23,15 @@ fn main() {
 fn parse(input: &str) -> Option<Graph> {
     let mut graph: Graph = HashMap::new();
     for line in input.lines().filter(|line| !line.is_empty()) {
-        let (vertex, neighbours) = line.split_once('-')?;
+        let (vertex, neighbors) = line.split_once('-')?;
         let vertex = vertex.parse::<usize>().ok()?;
-        let neighbours: HashSet<usize> = neighbours
+        let neighbors: HashSet<usize> = neighbors
             .split(',')
             .map(|text| text.parse::<usize>().ok())
             .collect::<Option<HashSet<usize>>>()?;
-        graph.entry(vertex).or_default().extend(&neighbours);
-        for &neighbour in &neighbours {
-            graph.entry(neighbour).or_default().insert(vertex);
+        graph.entry(vertex).or_default().extend(&neighbors);
+        for &neighbor in &neighbors {
+            graph.entry(neighbor).or_default().insert(vertex);
         }
     }
     Some(graph)

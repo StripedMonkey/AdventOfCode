@@ -172,7 +172,6 @@ fn place_vertices(graph: &Graph, anchors: &Anchors) -> HashMap<usize, Point> {
     positions
 }
 
-/// Position of `target`, or an error explaining why it can't be determined.
 fn find_position(graph: &Graph, anchors: &Anchors, target: usize) -> Point {
     let positions = place_vertices(graph, anchors);
 

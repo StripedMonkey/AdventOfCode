@@ -125,4 +125,22 @@ mod test {
         }).iter().map(|(k, _)| *k).collect::<HashSet<_>>();
         assert_eq!(reachable.iter().sum::<i32>(), 35332647)
     }
+
+    #[test]
+    fn check_longest() {
+        let input = rs_2026_05::static_read("example1.txt");
+        let buttons = parse(input);
+        let reachable = pathfinding::directed::dijkstra::dijkstra_all(&0,|current| {
+            let mut successors = Vec::new();
+            for button in &buttons {
+                let next = button.apply(*current);
+                if next.to_string().len() > 4 {
+                    continue;
+                }
+                successors.push((next, 1));
+            }
+            successors
+        }).into_iter().map(|(v, (_parent, cost))| (v, cost)).unique_by(|(v,_c)| *v).max_by_key(|(_v, cost)| *cost);
+        println!("{:?}", reachable);
+    }
 }
